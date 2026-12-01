@@ -51,6 +51,13 @@ export class HttpService {
         });
     }
 
+    getUsersByString(search: string, max = 20): Observable<UserInterface[]> {
+        return this.http.get<UserInterface[]>(`${this.baseUrl}/auth/users`, {
+            headers: { 'Authorization': `Bearer ${this.token}` },
+            params: { search, max }
+        });
+    }
+
     getUsersByRole(role: string): Observable<UserInterface[]> {
         return this.http.get<any>(`${this.baseUrl}/auth/${role}/users`, {
             headers: {

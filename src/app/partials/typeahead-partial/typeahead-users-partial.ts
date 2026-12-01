@@ -1,10 +1,10 @@
 import {Component, EventEmitter, Input, Output} from '@angular/core';
 import { NgbTypeaheadModule } from '@ng-bootstrap/ng-bootstrap';
-import { Observable, OperatorFunction } from 'rxjs';
-import { debounceTime, distinctUntilChanged, map } from 'rxjs/operators';
+import { Observable, OperatorFunction, of } from 'rxjs';
+import { catchError, debounceTime, distinctUntilChanged, switchMap } from 'rxjs/operators';
 import { FormsModule } from '@angular/forms';
 import {UserInterface} from '../../interfaces/user-interface';
-import {JsonPipe} from '@angular/common';
+import { HttpService } from '../../services/http-service/http-service';
 
 @Component({
     selector: 'app-typeahead-users-partial',
@@ -18,31 +18,35 @@ import {JsonPipe} from '@angular/common';
 
 export class TypeaheadUsersPartial {
     @Input() title = '';
-    @Input() data: UserInterface[] = [];
+
+    @Input() set initialUser(value: Partial<UserInterface> | undefined) {
+        if (value && !this.userSelected) {
+            this.model = value;
+        }
+    }
+
     @Output() selected = new EventEmitter<UserInterface>();
     model: any = '';
+    private userSelected = false;
 
-    selectedUser?: UserInterface
-
-    constructor() {}
+    constructor(private httpService: HttpService) {}
 
     formatter = (user: any) => user ? `${user.firstName} ${user.lastName}` : '';
 
     search: OperatorFunction<string, readonly any[]> = (text$: Observable<string>) =>
     text$.pipe(
-        debounceTime(200),
+        debounceTime(300),
         distinctUntilChanged(),
-        map(term =>
-            term.length < 2 ? [] : this.data.filter(v => {
-                const full = `${v.firstName} ${v.lastName}`.toLowerCase();
-                return full.includes(term.toLowerCase());
-            }).slice(0, 10)
+        switchMap(term =>
+            term.length < 2
+                ? of<readonly UserInterface[]>([])
+                : this.httpService.getUsersByString(term).pipe(catchError(() => of<readonly UserInterface[]>([])))
         )
     );
 
     onUserSelected(event: any) {
-        this.selectedUser = event.item; // full object
-        this.selected.emit(this.selectedUser); // 🔹 emit to parent
+        this.userSelected = true;
+        this.selected.emit(event.item as UserInterface);
     }
 
 }

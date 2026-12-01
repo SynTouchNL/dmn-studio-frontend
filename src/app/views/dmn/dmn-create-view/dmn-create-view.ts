@@ -8,6 +8,7 @@ import { DMNDomainInterface } from '../../../interfaces/domain-interface';
 import { Title } from '@angular/platform-browser';
 import { DocumentService } from '../../../services/document-service/document-service';
 import { TypeaheadUsersPartial } from '../../../partials/typeahead-partial/typeahead-users-partial';
+import {KeycloakService} from '../../../services/keycloak-service/keycloak-service';
 import {UserInterface} from '../../../interfaces/user-interface';
 
 @Component({
@@ -23,14 +24,15 @@ export class DmnCreateView implements OnInit {
     dmnOwner: string = '';
     domains: DMNDomainInterface[] = [];
     dmnFileContent: string = '';
-    dmnUsers: UserInterface[] = [];
+    currentUser?: Partial<UserInterface>;
 
     constructor(
         private dmnService: HttpService,
         private alertService: AlertService,
         private router: Router,
         private titleService: Title,
-        private documentService: DocumentService
+        private documentService: DocumentService,
+        private keycloakService: KeycloakService
     ) { }
 
     ngOnInit(){
@@ -39,11 +41,8 @@ export class DmnCreateView implements OnInit {
                 this.domains = Array.isArray(data) ? data : [data];
             }
         );
-        this.dmnService.getUsers().subscribe({
-            next: data => {
-                this.dmnUsers = data ? data : [];
-            }
-        })
+        this.currentUser = this.keycloakService.getCurrentUserProfile();
+        this.dmnOwner = this.currentUser.username ?? '';
         this.titleService.setTitle("DMNStudio - Nieuwe DMN aanmaken ");
 
     }
@@ -63,7 +62,12 @@ export class DmnCreateView implements OnInit {
         event.preventDefault();
         const encoder = new TextEncoder();
         const xmlBytes = encoder.encode(new_xml);
-        const xmlBase64 = btoa(String.fromCharCode(...xmlBytes));
+        let binary = '';
+        const chunkSize = 0x8000;
+        for (let i = 0; i < xmlBytes.length; i += chunkSize) {
+            binary += String.fromCharCode(...xmlBytes.subarray(i, i + chunkSize));
+        }
+        const xmlBase64 = btoa(binary);
 
         const payload = {
             name: this.dmnName,
