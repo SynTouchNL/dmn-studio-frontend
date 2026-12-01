@@ -9,7 +9,7 @@ import { Title } from '@angular/platform-browser';
 import { DocumentService } from '../../../services/document-service/document-service';
 import { TypeaheadUsersPartial } from '../../../partials/typeahead-partial/typeahead-users-partial';
 import {KeycloakService} from '../../../services/keycloak-service/keycloak-service';
-import {UserInterface} from '../../../interfaces/user-interface';
+import { KeycloakProfile } from 'keycloak-js';
 
 @Component({
     selector: 'app-dmn-create-view',
@@ -24,7 +24,7 @@ export class DmnCreateView implements OnInit {
     dmnOwner: string = '';
     domains: DMNDomainInterface[] = [];
     dmnFileContent: string = '';
-    currentUser?: Partial<UserInterface>;
+    currentUser?: Partial<KeycloakProfile>;
 
     constructor(
         private dmnService: HttpService,
@@ -35,16 +35,15 @@ export class DmnCreateView implements OnInit {
         private keycloakService: KeycloakService
     ) { }
 
-    ngOnInit(){
+    async ngOnInit(){
         this.dmnService.getDomains().subscribe(
             data => {
                 this.domains = Array.isArray(data) ? data : [data];
             }
         );
-        this.currentUser = this.keycloakService.getCurrentUserProfile();
-        this.dmnOwner = this.currentUser.username ?? '';
         this.titleService.setTitle("DMNStudio - Nieuwe DMN aanmaken ");
-
+        this.currentUser = await this.keycloakService.getUserProfile();
+        this.dmnOwner = this.currentUser.username ?? '';
     }
 
     submitForm(event: Event) {
@@ -84,7 +83,7 @@ export class DmnCreateView implements OnInit {
         );
     }
 
-    onUserPicked(user: UserInterface) {
+    onUserPicked(user: KeycloakProfile) {
         if (user.username){
             this.dmnOwner = user.username;
             return;
