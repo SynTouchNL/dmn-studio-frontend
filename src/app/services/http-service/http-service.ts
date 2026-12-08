@@ -217,7 +217,7 @@ export class HttpService {
 
     /** Test the connection to the engine of a saved environment. */
     testEnvironmentConnection(id: number): Observable<ConnectionTestResult> {
-        return this.http.post<ConnectionTestResult>(`${this.baseUrl}/environment/${id}/connection-test`, null, {
+        return this.http.get<ConnectionTestResult>(`${this.baseUrl}/environment/${id}/connection-test`, {
             headers: {
                 'Authorization': `Bearer ${this.token}`
             }
