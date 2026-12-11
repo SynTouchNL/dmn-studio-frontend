@@ -1,4 +1,4 @@
-import {Component, Input, OnInit} from '@angular/core';
+import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 
 @Component({
@@ -7,6 +7,7 @@ import {FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators} from
         ReactiveFormsModule
     ],
   templateUrl: './key-pair-form.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './key-pair-form.css'
 })
 

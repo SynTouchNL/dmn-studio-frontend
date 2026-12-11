@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { HttpService } from '../../../services/http-service/http-service';
 import {
@@ -28,6 +28,7 @@ import { BreadcrumbsPartial } from '../../../partials/breadcrumbs-partial/breadc
         BreadcrumbsPartial
     ],
     templateUrl: './unittest-create-view.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './unittest-create-view.css'
 })
 

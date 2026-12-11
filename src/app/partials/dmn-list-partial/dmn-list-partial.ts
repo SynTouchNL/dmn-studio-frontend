@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges } from '@angular/core';
+import { Component, Input, OnChanges, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { StatusPipe } from '../../pipes/status-pipe/status-pipe';
@@ -19,6 +19,7 @@ import { DMNVersionInterface } from '../../interfaces/dmn-interface';
     ],
     templateUrl: './dmn-list-partial.html',
     styleUrl: './dmn-list-partial.css',
+    changeDetection: ChangeDetectionStrategy.Eager,
     providers: []
 })
 

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { OnInit } from '@angular/core';
 
@@ -6,6 +6,7 @@ import { OnInit } from '@angular/core';
   selector: 'app-unauthorized-view',
   imports: [],
   templateUrl: './unauthorized-view.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './unauthorized-view.css'
 })
 

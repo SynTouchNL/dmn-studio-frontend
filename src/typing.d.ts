@@ -87,7 +87,9 @@ declare module 'camunda-dmn-moddle/resources/camunda.json';
 declare module 'dmn-moddle' {
     import Moddle from 'moddle';
     const DmnModdle: Moddle;
-    export default DmnModdle;
+    export class DmnModdle extends Moddle {
+        constructor(options?: any);
+    }
 }
 
 declare module 'moddle-xml' {

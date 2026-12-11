@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, ElementRef, ViewChild, inject, OnDestroy } from '@angular/core';
+import { Component, AfterViewInit, ElementRef, ViewChild, inject, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import DmnModeler from 'dmn-js/lib/Modeler';
 import { DmnPropertiesPanelModule, CamundaPropertiesProviderModule, DmnPropertiesProviderModule } from 'dmn-js-properties-panel';
 import { from, Observable } from 'rxjs';
@@ -17,6 +17,7 @@ import { ViewList } from '../../../interfaces/view-interface';
     selector: 'app-diagram-editor-view',
     imports: [],
     templateUrl: './diagram-editor-view.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './diagram-editor-view.css'
 })
 

@@ -1,10 +1,11 @@
-import { Component, Input, OnChanges } from '@angular/core';
+import { Component, Input, OnChanges, ChangeDetectionStrategy } from '@angular/core';
 import { DMNVersionInterface } from '../../interfaces/dmn-interface';
 
 @Component({
   selector: 'app-dmn-status-partial',
   imports: [],
   templateUrl: './dmn-status-partial.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './dmn-status-partial.css'
 })
 export class DmnStatusPartial implements OnChanges {

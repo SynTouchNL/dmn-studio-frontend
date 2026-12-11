@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, OnDestroy, ElementRef, ViewChild, inject } from '@angular/core';
+import { Component, AfterViewInit, OnDestroy, ElementRef, ViewChild, inject, ChangeDetectionStrategy } from '@angular/core';
 import NavigatedViewer from "dmn-js/lib/NavigatedViewer";
 import { from, Observable } from 'rxjs';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -20,6 +20,7 @@ import { ViewList } from '../../../interfaces/view-interface';
         RouterLink
     ],
     templateUrl: './diagram-readonly-view.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './diagram-readonly-view.css'
 })
 

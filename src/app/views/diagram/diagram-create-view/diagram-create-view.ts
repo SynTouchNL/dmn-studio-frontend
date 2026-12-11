@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {FormBuilder, FormControl, FormsModule, ReactiveFormsModule} from '@angular/forms';
 import { HttpService } from '../../../services/http-service/http-service';
 import { AlertService } from '../../../services/alert-service/alert-service';
@@ -13,6 +13,7 @@ import {DocumentService} from '../../../services/document-service/document-servi
         ReactiveFormsModule
     ],
   templateUrl: './diagram-create-view.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './diagram-create-view.css'
 })
 

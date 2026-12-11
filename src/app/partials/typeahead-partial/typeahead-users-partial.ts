@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, Output} from '@angular/core';
+import {Component, EventEmitter, Input, Output, ChangeDetectionStrategy} from '@angular/core';
 import { NgbTypeaheadModule } from '@ng-bootstrap/ng-bootstrap';
 import { Observable, OperatorFunction, of } from 'rxjs';
 import { catchError, debounceTime, distinctUntilChanged, switchMap } from 'rxjs/operators';
@@ -13,6 +13,7 @@ import { HttpService } from '../../services/http-service/http-service';
         NgbTypeaheadModule
     ],
     templateUrl: './typeahead-users-partial.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './typeahead-users-partial.css'
 })
 

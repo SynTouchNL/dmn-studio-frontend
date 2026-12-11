@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { EnvironmentInterface } from '../../../interfaces/environments-interface';
@@ -8,6 +8,7 @@ import { HttpService } from '../../../services/http-service/http-service';
 @Component({
     selector: 'app-environment-edit-view',
     imports: [EnvironmentFormPartial, RouterLink],
+    changeDetection: ChangeDetectionStrategy.Eager,
     templateUrl: './environment-edit-view.html'
 })
 export class EnvironmentEditView implements OnInit {

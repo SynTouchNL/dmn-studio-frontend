@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DMNDomainInterface } from '../../../interfaces/domain-interface';
@@ -8,6 +8,7 @@ import { HttpService } from '../../../services/http-service/http-service';
 @Component({
     selector: 'app-domain-edit-view',
     imports: [DomainFormPartial, RouterLink],
+    changeDetection: ChangeDetectionStrategy.Eager,
     templateUrl: './domain-edit-view.html'
 })
 export class DomainEditView implements OnInit {

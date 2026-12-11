@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import { HttpService } from '../../../services/http-service/http-service';
 import { DecisionVariables, Variable } from '../../../interfaces/decisions-interface';
@@ -30,6 +30,7 @@ import {
         NgbNavOutlet,
     ],
   templateUrl: './unittest-list-view.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './unittest-list-view.css'
 })
 

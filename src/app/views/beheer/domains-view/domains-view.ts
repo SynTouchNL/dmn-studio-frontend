@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { NgbPagination } from '@ng-bootstrap/ng-bootstrap';
@@ -11,6 +11,7 @@ import { KeycloakService } from '../../../services/keycloak-service/keycloak-ser
 @Component({
   selector: 'app-domains-view',
   imports: [DatePipe, RouterLink, NgbPagination],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './domains-view.html'
 })
 export class DomainsView implements OnInit {

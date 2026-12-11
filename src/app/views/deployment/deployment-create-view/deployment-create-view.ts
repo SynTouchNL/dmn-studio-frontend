@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HttpService } from '../../../services/http-service/http-service';
 import {
@@ -18,6 +18,7 @@ import { Title } from '@angular/platform-browser';
     selector: 'app-deployment-create-view',
     imports: [FormsModule, ReactiveFormsModule, StatusPipe],
     templateUrl: './deployment-create-view.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './deployment-create-view.css'
 })
 

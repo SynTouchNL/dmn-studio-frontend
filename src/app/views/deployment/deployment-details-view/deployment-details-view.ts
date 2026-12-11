@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { HttpService } from '../../../services/http-service/http-service';
 import { DeploymentsInterface } from '../../../interfaces/deployments-interface';
@@ -19,6 +19,7 @@ import {ROUTE_ROLES} from '../../../../auth';
         DatePipe
     ],
   templateUrl: './deployment-details-view.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './deployment-details-view.css'
 })
 

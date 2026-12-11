@@ -1,5 +1,5 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
 import {
     ApplicationConfig,
@@ -25,7 +25,7 @@ const initializeApp = async () => {
 
         const appConfig: ApplicationConfig = {
             providers: [
-                provideHttpClient(),
+                provideHttpClient(withXhr()),
                 provideAppInitializer(intializeAppFn),
                 provideKeycloak({
                     config: {

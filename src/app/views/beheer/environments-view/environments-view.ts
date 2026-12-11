@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { ROLES } from '../../../../auth';
@@ -10,6 +10,7 @@ import { KeycloakService } from '../../../services/keycloak-service/keycloak-ser
 @Component({
   selector: 'app-environments-view',
   imports: [DatePipe, RouterLink],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './environments-view.html'
 })
 export class EnvironmentsView implements OnInit {

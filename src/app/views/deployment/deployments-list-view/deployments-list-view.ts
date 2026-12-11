@@ -1,4 +1,4 @@
-import { Component, OnChanges, OnInit } from '@angular/core';
+import { Component, OnChanges, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { ClassPipe } from '../../../pipes/class-pipe/class-pipe';
@@ -24,6 +24,7 @@ import { ROUTE_ROLES } from '../../../../auth';
         StatusPipe,
     ],
     templateUrl: './deployments-list-view.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './deployments-list-view.css'
 })
 

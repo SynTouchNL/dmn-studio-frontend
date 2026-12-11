@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import { DmnListPartial } from '../../../partials/dmn-list-partial/dmn-list-partial';
 import { HttpService } from '../../../services/http-service/http-service';
 import { DMNInterface } from '../../../interfaces/dmn-interface';
@@ -11,6 +11,7 @@ import {DocumentService} from '../../../services/document-service/document-servi
         DmnListPartial
     ],
   templateUrl: './index-view.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './index-view.css'
 })
 

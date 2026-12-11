@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import { HttpService } from '../../../services/http-service/http-service';
 import {Title} from '@angular/platform-browser';
@@ -13,6 +13,7 @@ import {ROUTE_ROLES} from '../../../../auth';
         BreadcrumbsPartial
     ],
   templateUrl: './unittest-detail-view.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './unittest-detail-view.css'
 })
 

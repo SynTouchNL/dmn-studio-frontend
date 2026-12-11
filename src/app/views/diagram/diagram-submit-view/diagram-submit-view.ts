@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { HttpService } from '../../../services/http-service/http-service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AlertService } from '../../../services/alert-service/alert-service';
@@ -14,6 +14,7 @@ import { ROLES } from '../../../../auth';
         ReactiveFormsModule
     ],
     templateUrl: './diagram-submit-view.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './diagram-submit-view.css'
 })
 export class DiagramSubmitView implements OnInit {

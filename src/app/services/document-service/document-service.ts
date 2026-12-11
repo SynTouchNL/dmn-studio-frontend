@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import DmnModdle from 'dmn-moddle';
+import { DmnModdle } from 'dmn-moddle';
 import camundaModdle from 'camunda-dmn-moddle/resources/camunda.json';
 import { DecisionVariables, Variable } from '../../interfaces/decisions-interface';
 import { DMNVersionInterface } from '../../interfaces/dmn-interface';

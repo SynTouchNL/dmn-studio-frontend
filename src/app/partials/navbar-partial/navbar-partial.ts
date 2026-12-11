@@ -1,4 +1,4 @@
-import {Component, inject, OnInit} from '@angular/core';
+import {Component, inject, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Router, RouterLink, RouterLinkActive} from '@angular/router';
 import Keycloak, {KeycloakProfile} from 'keycloak-js';
 import {KeycloakService} from '../../services/keycloak-service/keycloak-service';
@@ -16,6 +16,7 @@ import {ROUTE_ROLES} from '../../../auth';
         NgbDropdownItem
     ],
   templateUrl: './navbar-partial.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './navbar-partial.css'
 })
 

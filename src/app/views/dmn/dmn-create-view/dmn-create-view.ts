@@ -1,4 +1,4 @@
-import {Component, EventEmitter, OnInit} from '@angular/core';
+import {Component, EventEmitter, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
@@ -15,6 +15,7 @@ import { KeycloakProfile } from 'keycloak-js';
     selector: 'app-dmn-create-view',
     imports: [RouterLink, FormsModule, TypeaheadUsersPartial],
     templateUrl: './dmn-create-view.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './dmn-create-view.css'
 })
 

@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { DmnStatusPartial } from '../../../partials/dmn-status-partial/dmn-status-partial';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
@@ -27,6 +27,7 @@ import {DocumentService} from '../../../services/document-service/document-servi
         NgbDropdownModule
     ],
     templateUrl: './dmn-detail-view.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './dmn-detail-view.css'
 })
 

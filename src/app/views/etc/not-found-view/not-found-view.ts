@@ -1,10 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-not-found-view',
   imports: [],
   templateUrl: './not-found-view.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './not-found-view.css'
 })
 

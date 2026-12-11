@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ROLES } from '../../../../auth';
@@ -13,6 +13,7 @@ import { apiErrorMessage } from '../../../utils/api-error-message';
 @Component({
   selector: 'app-domain-detail-view',
   imports: [DatePipe, RouterLink],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './domain-detail-view.html'
 })
 export class DomainDetailView implements OnInit {

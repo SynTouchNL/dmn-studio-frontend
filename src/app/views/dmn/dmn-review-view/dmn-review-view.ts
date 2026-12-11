@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { HttpService } from '../../../services/http-service/http-service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Title } from '@angular/platform-browser';
@@ -19,6 +19,7 @@ import { KeycloakProfile } from 'keycloak-js';
         ClassPipe
     ],
     templateUrl: './dmn-review-view.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './dmn-review-view.css'
 })
 

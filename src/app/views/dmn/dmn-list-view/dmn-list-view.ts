@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { DmnListPartial } from '../../../partials/dmn-list-partial/dmn-list-partial';
 import { HttpService } from '../../../services/http-service/http-service';
 import { DMNInterface } from '../../../interfaces/dmn-interface';
@@ -20,6 +20,7 @@ import { KeycloakService } from '../../../services/keycloak-service/keycloak-ser
     ],
     templateUrl: './dmn-list-view.html',
     styleUrl: './dmn-list-view.css',
+    changeDetection: ChangeDetectionStrategy.Eager,
     providers: [DecimalPipe]
 })
 
