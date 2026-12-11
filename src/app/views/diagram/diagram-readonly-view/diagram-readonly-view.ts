@@ -47,7 +47,7 @@ export class DiagramReadonlyView implements AfterViewInit, OnDestroy {
         private alertService: AlertService,
         private titleService: Title
     ) {
-        const navigation = this.router.getCurrentNavigation(); // TODO decrep
+        const navigation = this.router.currentNavigation(); // TODO decrep
         this.dmnId = navigation?.extras.state?.['id'];
         this.dmnVersion = navigation?.extras.state?.['version'];
         this.dmnFile = navigation?.extras.state?.['file'];
