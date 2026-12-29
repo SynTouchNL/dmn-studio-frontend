@@ -55,6 +55,10 @@ export class DiagramEditorView implements AfterViewInit, OnDestroy {
                 camunda: camundaModdle
             },
             drd: {
+                drdRenderer: {
+                    defaultFillColor: 'var(--dmn-shape-fill)',
+                    defaultStrokeColor: 'var(--dmn-shape-stroke)'
+                },
                 propertiesPanel: {
                     parent: '#dmn-properties-panel'
                 },
@@ -85,7 +89,7 @@ export class DiagramEditorView implements AfterViewInit, OnDestroy {
         if(!this.dmnFile || this.dmnFile === ""){
             this.dmnService.getDMNFile(this.dmnId, this.dmnVersion).subscribe(
                 data => {
-                    this.dmnFile = data.fileBlob;
+                    this.dmnFile = atob(data.fileBlob);
                     this.importDiagram(this.dmnFile);
                 }
             )

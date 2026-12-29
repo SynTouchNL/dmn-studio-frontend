@@ -1,21 +1,21 @@
 .dmn-js-parent {
-    border: solid 1px #ccc;
+    border: solid 1px var(--dmn-tab-border);
 }
 
 .editor-tabs .tab {
     display: block;
     white-space: nowrap;
-    background: white;
+    background: var(--dmn-tab-bg);
     padding: 5px;
     margin: -1px 2px 2px 2px;
-    border: solid 1px #CCC;
+    border: solid 1px var(--dmn-tab-border);
     border-radius: 0 0 2px 2px;
     padding: 8px;
     font-family: 'Arial', sans-serif;
     font-weight: bold;
     cursor: default;
     font-size: 14px;
-    color: #444;
+    color: var(--dmn-tab-text);
     flex: 0 0 1%;
 }
 
@@ -30,7 +30,7 @@
 }
 
 .editor-tabs .tab.active {
-    border-top-color: white;
+    border-top-color: var(--dmn-tab-bg);
 }
 
 .editor-tabs .tab.active,

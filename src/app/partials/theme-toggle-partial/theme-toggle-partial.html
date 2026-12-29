@@ -1,0 +1,13 @@
+<button
+    class="theme-toggle"
+    type="button"
+    role="switch"
+    aria-label="Donkere modus"
+    title="Donkere modus"
+    [attr.aria-checked]="isDark()"
+    (click)="toggle()"
+>
+    <i class="fa-solid fa-sun" aria-hidden="true"></i>
+    <i class="fa-solid fa-moon" aria-hidden="true"></i>
+    <span class="theme-toggle-thumb"></span>
+</button>
