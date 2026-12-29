@@ -4,6 +4,7 @@ import Keycloak, {KeycloakProfile} from 'keycloak-js';
 import {KeycloakService} from '../../services/keycloak-service/keycloak-service';
 import {NgbDropdown, NgbDropdownItem, NgbDropdownMenu, NgbDropdownToggle} from '@ng-bootstrap/ng-bootstrap';
 import {ROUTE_ROLES} from '../../../auth';
+import {ThemeTogglePartial} from '../theme-toggle-partial/theme-toggle-partial';
 
 @Component({
   selector: 'app-navbar-partial',
@@ -13,7 +14,8 @@ import {ROUTE_ROLES} from '../../../auth';
         NgbDropdownToggle,
         NgbDropdown,
         NgbDropdownMenu,
-        NgbDropdownItem
+        NgbDropdownItem,
+        ThemeTogglePartial
     ],
   templateUrl: './navbar-partial.html',
   styleUrl: './navbar-partial.css'

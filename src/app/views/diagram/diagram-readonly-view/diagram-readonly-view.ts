@@ -63,7 +63,12 @@ export class DiagramReadonlyView implements AfterViewInit, OnDestroy {
                     bindTo: document
                 }
             },
-            drd: {}
+            drd: {
+                drdRenderer: {
+                    defaultFillColor: 'var(--dmn-shape-fill)',
+                    defaultStrokeColor: 'var(--dmn-shape-stroke)'
+                }
+            }
         });
 
         this.dmnJS.on('views.changed', (event: any) => {
